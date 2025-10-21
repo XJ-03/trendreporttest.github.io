@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年非遗营销行业洞察</title>
+    <style>
+        :root {
+            --bg-color: #FFFFFF;
+            --text-color: #1A1A1A;
+            --accent-color: #1A1A1A;
+            --secondary-bg: #F8F8F8;
+            --border-color: #E5E5E5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: '-apple-system', 'BlinkMacSystemFont', 'Helvetica Neue', 'PingFang SC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', 'Noto Serif SC', serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* Mode Toggle */
+        .mode-toggle {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            background: var(--bg-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .mode-btn {
+            padding: 8px 20px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            cursor: pointer;
+            border-radius: 20px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .mode-btn.active {
+            background: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        /* Header */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 60px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+
+        header.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .report-title {
+            font-size: clamp(48px, 8vw, 96px);
+            margin-bottom: 40px;
+            letter-spacing: -2px;
+        }
+
+        .report-subtitle {
+            font-size: clamp(16px, 2vw, 20px);
+            max-width: 900px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Navigation/TOC */
+        nav {
+            padding: 120px 60px;
+            background: var(--secondary-bg);
+        }
+
+        .toc-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .toc-title {
+            font-size: clamp(36px, 5vw, 56px);
+            margin-bottom: 20px;
+        }
+
+        .toc-subtitle {
+            font-size: 24px;
+            font-weight: 300;
+        }
+
+        .toc-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .toc-image-container {
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            height: 600px;
+        }
+
+        .toc-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .toc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .toc-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .toc-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toc-section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .toc-section-title:hover {
+            color: #666;
+        }
+
+        .toc-section-items {
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toc-item {
+            font-size: 16px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 5px 0;
+        }
+
+        .toc-item:hover {
+            color: var(--text-color);
+            padding-left: 10px;
+        }
+
+        /* Transition Section - 大章节过渡 */
+        .transition-section {
+            min-height: 200vh;
+            position: relative;
+            background: var(--bg-color);
+        }
+
+        .transition-content {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 100vh;
+            display: grid;
+            grid-template-columns: 45% 55%;
+            align-items: center;
+            padding: 0 80px;
+            gap: 80px;
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .transition-text {
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .transition-title {
+            font-size: clamp(42px, 6vw, 72px);
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+
+        .transition-subtitle {
+            font-size: clamp(18px, 2vw, 24px);
+            line-height: 1.8;
+            font-weight: 300;
+            white-space: pre-line;
+        }
+
+        .transition-image-wrapper {
+            height: 70vh;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .transition-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Scroll-triggered separation effect */
+        .transition-section.separating .transition-text {
+            transform: translateX(-100px);
+            opacity: 0;
+        }
+
+        .transition-section.separating .transition-image-wrapper {
+            transform: translateX(100px);
+            opacity: 0;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        article {
+            min-height: 100vh;
+            padding: 120px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+
+        article.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chapter-simple {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .chapter-text {
+            position: sticky;
+            top: 120px;
+        }
+
+        .chapter-title {
+            font-size: clamp(36px, 5vw, 56px);
+            margin-bottom: 30px;
+        }
+
+        .chapter-content {
+            font-size: 16px;
+            line-height: 2;
+            white-space: pre-line;
+        }
+
+        .chapter-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .chapter-image-single {
+            grid-column: 1 / -1;
+        }
+
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            background: var(--secondary-bg);
+        }
+
+        .chapter-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .preview-mode .chapter-image:hover {
+            transform: scale(1.05);
+        }
+
+        .brand-label {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: rgba(255,255,255,0.9);
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-radius: 2px;
+        }
+
+        /* Scrolling Section */
+        .scroll-section {
+            position: relative;
+            display: grid;
+            grid-template-columns: 40% 60%;
+            gap: 60px;
+            min-height: 300vh;
+        }
+
+        .scroll-left {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .scroll-right {
+            display: flex;
+            flex-direction: column;
+            gap: 100px;
+            padding: 100px 0;
+        }
+
+        .annotation-card {
+            background: var(--secondary-bg);
+            padding: 60px;
+            border-radius: 4px;
+        }
+
+        .annotation-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .annotation-content {
+            font-size: 16px;
+            line-height: 2;
+            margin-bottom: 30px;
+        }
+
+        .annotation-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        /* Footer */
+        footer {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 120px 60px;
+            background: var(--secondary-bg);
+            text-align: center;
+        }
+
+        .conclusion-title {
+            font-size: clamp(36px, 5vw, 56px);
+            margin-bottom: 40px;
+        }
+
+        .conclusion-content {
+            font-size: 18px;
+            line-height: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Editable Styles */
+        .edit-mode [contenteditable="true"] {
+            outline: 2px dashed var(--accent-color);
+            outline-offset: 4px;
+            padding: 4px;
+            cursor: text;
+        }
+
+        .edit-mode [contenteditable="true"]:hover {
+            background: rgba(26, 26, 26, 0.05);
+        }
+
+        .edit-mode .image-container {
+            position: relative;
+            cursor: move;
+        }
+
+        .edit-mode .image-controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .edit-mode .image-container:hover .image-controls {
+            opacity: 1;
+        }
+
+        .image-control-btn {
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .image-control-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        /* Image Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mode-toggle {
+                top: 15px;
+                right: 15px;
+                padding: 8px 15px;
+            }
+
+            .mode-btn {
+                padding: 6px 15px;
+                font-size: 12px;
+            }
+
+            header, nav, footer {
+                padding: 60px 30px;
+            }
+
+            main {
+                padding: 0 30px;
+            }
+
+            article {
+                padding: 60px 0;
+            }
+
+            .chapter-simple,
+            .scroll-section,
+            .toc-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .scroll-left {
+                position: relative;
+                top: 0;
+            }
+
+            .scroll-section {
+                min-height: auto;
+            }
+
+            .scroll-right {
+                gap: 60px;
+                padding: 0;
+            }
+
+            .chapter-images {
+                grid-template-columns: 1fr;
+            }
+
+            .annotation-card {
+                padding: 30px;
+            }
+
+            .transition-content {
+                grid-template-columns: 1fr;
+                padding: 60px 30px;
+            }
+
+            .transition-section {
+                min-height: 150vh;
+            }
+
+            .transition-image-wrapper {
+                height: 50vh;
+            }
+
+            .toc-image-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mode Toggle -->
+    <div class="mode-toggle">
+        <button class="mode-btn active" onclick="setMode('preview')">预览模式</button>
+        <button class="mode-btn" onclick="setMode('edit')">编辑模式</button>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <h1 class="report-title" contenteditable="false">2026年非遗营销行业洞察</h1>
+        <p class="report-subtitle" contenteditable="false">BRAND INSIGHT, INDUSTRY INSIGHT, INTANGIBLE CULTURAL HERITAGE MARKETING INSIGHTS, POP-FASHION年度趋势指导文件,助力企业、品牌和设计师未来发展和规划</p>
+    </header>
+
+    <!-- Table of Contents -->
+    <nav id="toc">
+        <div class="toc-header">
+            <h2 class="toc-title" contenteditable="false">2026年非遗营销行业洞察目录</h2>
+            <p class="toc-subtitle" contenteditable="false">忙趁东风放纸鸢</p>
+        </div>
+        <div class="toc-content">
+            <div class="toc-list">
+                <div class="toc-section">
+                    <div class="toc-section-title" contenteditable="false" onclick="scrollToSection('part1')">Part 1 引言</div>
+                    <div class="toc-section-items">
+                        <div class="toc-item" contenteditable="false" onclick="scrollToSection('part1-1')">Part 1.1 关键数据解析</div>
+                    </div>
+                </div>
+
+                <div class="toc-section">
+                    <div class="toc-section-title" contenteditable="false" onclick="scrollToSection('part2')">Part 2 非遗商业应用关键趋势</div>
+                    <div class="toc-section-items">
+                        <div class="toc-item" contenteditable="false" onclick="scrollToSection('part2-1')">Part 2.1 非遗在地叙事</div>
+                        <div class="toc-item" contenteditable="false" onclick="scrollToSection('part2-2')">Part 2.2 解构民俗民艺</div>
+                        <div class="toc-item" contenteditable="false" onclick="scrollToSection('part2-3')">Part 2.3 聚焦女性传承人</div>
+                        <div class="toc-item" contenteditable="false" onclick="scrollToSection('part2-4')">Part 2.4 非遗IP体验化</div>
+                    </div>
+                </div>
+
+                <div class="toc-section">
+                    <div class="toc-section-title" contenteditable="false" onclick="scrollToSection('part3')">Part 3 非遗营销-ACTION策略框架</div>
+                    <div class="toc-section-items">
+                        <div class="toc-item" contenteditable="false" onclick="scrollToSection('part3-1')">Part 3.1 行动策略解读-非遗在地叙事</div>
+                        <div class="toc-item" contenteditable="false" onclick="scrollToSection('part3-2')">Part 3.2 行动策略解读-解构民俗民艺</div>
+                        <div class="toc-item" contenteditable="false" onclick="scrollToSection('part3-3')">Part 3.3 行动策略解读-聚焦女性传承人</div>
+                        <div class="toc-item" contenteditable="false" onclick="scrollToSection('part3-4')">Part 3.4 行动策略解读-非遗IP体验化</div>
+                    </div>
+                </div>
+
+                <div class="toc-section">
+                    <div class="toc-section-title" contenteditable="false" onclick="scrollToSection('part4')">Part 4 要点总结</div>
+                </div>
+            </div>
+
+            <div class="toc-image-container">
+                <div class="image-container">
+                    <img src="https://i.ibb.co/pBhy4m2J/01-01.webp" alt="目录" class="toc-image">
+                    <span class="brand-label" contenteditable="false">POP FASHION</span>
+                    <div class="image-controls">
+                        <button class="image-control-btn" onclick="changeImage(this)" title="更换图片">📷</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Part 1 引言 -->
+        <article id="part1" class="chapter-simple">
+            <div class="chapter-text">
+                <h2 class="chapter-title" contenteditable="false">Part 1 引言</h2>
+                <div class="chapter-content" contenteditable="false">从"符号借用"迈向"价值共生"。非遗营销,是一种以非物质文化遗产为核心资源,通过现代商业策略创造共享价值的创新实践。对于品牌而言它意味着一个能够同时赋能品牌价值(塑造有温度、有深度的品牌故事)、产品创新(注入独特的文化美学与工艺价值)与用户连接(通过文化认同建立情感共鸣)的战略高地。
+
+机遇:在全球文化消费浪潮与本土意识觉醒的双重驱动下,"新中式生活"的崛起并非短暂风潮。年轻一代在快节奏、数字化的现代生活中,普遍寻求精神的锚点与情感的归宿。他们对慢生活的向往与对传统文化价值的再认同,成了非遗消费爆发的"土壤",使其从文化议题演进为庞大的情感消费市场。非遗内容持续走热,播放量动辄破亿。其背后是庞大的"新文化消费者"。他们兼具高度的文化鉴赏力与强劲的消费实力,为这个千亿级市场提供了可观的用户技术和增长空间。
+
+转变:今天消费者不再满足于被动观看,而是渴望通过深度体验、社交分享和创意共创,与非遗建立更深度的连接。这意味着,非遗营销的核心必须从单向的"文化输出"转变为双向的"价值共生"。品牌也需要借助这种深度连接,将文化资源转化为独特的品牌资产。
+
+本报告旨在洞察2026年非遗营销的演进之路。重点解读在地叙事场景、创意解构民俗民艺、她力量传承、非遗IP体验化四大关键趋势,为品牌提供前瞻的行动指南。</div>
+            </div>
+            <div class="chapter-images">
+                <div class="image-container chapter-image-single">
+                    <img src="https://i.ibb.co/bjtQnnCB/02-Part1-CHAGEE-02.webp" alt="Part 1" class="chapter-image">
+                    <span class="brand-label" contenteditable="false">CHAGEE</span>
+                    <div class="image-controls">
+                        <button class="image-control-btn" onclick="changeImage(this)" title="更换图片">📷</button>
+                        <button class="image-control-btn" onclick="scaleImage(this, 1.1)" title="放大">+</button>
+                        <button class="image-control-btn" onclick="scaleImage(this, 0.9)" title="缩小">−</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Part 1.1 关键数据解析 -->
+        <article id="part1-1">
+            <div class="scroll-section">
+                <div class="scroll-left">
+                    <h2 class="chapter-title" contenteditable="false">Part 1.1 关键数据解析</h2>
+                    <div class="chapter-content" contenteditable="false">2025年年初,各个品牌集中发力春节营销。作为首个"非遗春节",#非遗里的中国年,#传统手艺过春节等话题在社媒平台爆火。打铁花、福建游神、自贡灯会、蜀锦、漆艺……品牌携手非遗传承人们让非遗技艺在镜头里呈现。90,00后的年轻人也逐渐成为非遗文化的忠实支持者和非遗相关产品的消费主力。</div>
+                </div>
+                <div class="scroll-right">
+                    <div class="annotation-card">
+                        <div class="annotation-content" contenteditable="false">2025非遗市场规模将达1000亿元,较2020年增长50%+。5.01亿人次非遗文旅带动国内出游,消费总额达6770亿元。消费者对传统文化的需求提升,在春节等传统节日中,非遗元素成为消费市场的核心驱动力。</div>
+                    </div>
+                    <div class="annotation-card">
+                        <div class="annotation-content" contenteditable="false">「非遗文化热门城市」：泉州、大理、北京、福州。「非遗兴趣用户增长TOP城市」：长春、成都、重庆、北京、临沂。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/CKC7Q0tq/03-11-12.webp" alt="数据" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">POP MART</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/YTdshKxT/03-11-11.webp" alt="数据" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">PAPER</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/1GHQrKdK/03-11-10.webp" alt="数据" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">APPLE</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/DDJ3CpwP/03-11-09.webp" alt="数据" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">FASHION</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation-card">
+                        <div class="annotation-content" contenteditable="false">「非遗消费热点」：非遗美食（非遗年夜饭预定 ▲300%）、非遗旅游（莆田、汕头订单 ▲20%-40%）、非遗手工（簪花、扎染等搜索量 ▲790%）、非遗文创（线上销量 ▲45.9%）。</div>
+                    </div>
+                    <div class="annotation-card">
+                        <div class="annotation-content" contenteditable="false">「非遗相关热门话题」：#传统手艺12.6亿+、#我在小红书做非遗漆扇 4.3亿+、#非遗49亿+、#福建游神6.2亿+、#簪花13.2亿+、#民俗文化2亿+。非遗相关视频播放量1780亿次。</div>
+                    </div>
+                    <div class="annotation-card">
+                        <div class="annotation-content" contenteditable="false">「非遗文创与跨界创新」：新中式首饰、刺绣手工艺。占比65% 90,00后是非遗文创消费主力，非遗消费多元化、年轻化、数字化。《2024微博非遗消费洞察报告》显示,90后,00后已经成为非遗话题的主要受众,30岁以下非遗兴趣用户增幅12.1%。非遗项目,民俗民艺承载着地域文化系列内容爆火出圈,带来营销新场景。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/cSqzP2km/03-11-BEAST-07.webp" alt="数据" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">BEAST</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Transition: Part 1 to Part 2 -->
+        <section class="transition-section" id="transition-part2" data-next="part2">
+            <div class="transition-content">
+                <div class="transition-text">
+                    <h2 class="transition-title" contenteditable="false">Part 2<br>非遗商业应用<br>关键趋势</h2>
+                    <p class="transition-subtitle" contenteditable="false">01. 非遗在地叙事
+02. 解构民俗民艺
+03. 聚焦女性传承人
+04. 非遗IP体验化</p>
+                </div>
+                <div class="transition-image-wrapper">
+                    <div class="image-container">
+                        <img src="https://i.ibb.co/4gtWrZMb/04-Part2-CHAGEE-01.webp" alt="Part 2" class="transition-image">
+                        <span class="brand-label" contenteditable="false">CHAGEE</span>
+                        <div class="image-controls">
+                            <button class="image-control-btn" onclick="changeImage(this)" title="更换图片">📷</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 2 -->
+        <article id="part2" class="chapter-simple">
+            <div class="chapter-text">
+                <h2 class="chapter-title" contenteditable="false">Part2 非遗商业应用 关键趋势</h2>
+                <div class="chapter-content" contenteditable="false">在非遗消费领域,年轻一代的文化自信与情感共鸣正取代单纯的产品功能,成为消费的核心驱动力。但当前大多数的非遗营销仍然停留在简单的元素堆叠上,缺乏对非遗文化的理解,以及和自身品牌核心理念的有机结合。生硬的组合,消费者显然并不买账。</div>
+            </div>
+            <div class="chapter-images">
+                <div class="image-container">
+                    <img src="https://i.ibb.co/NgX5RS9g/04-Part2-Aesop-06.webp" alt="Part 2" class="chapter-image">
+                    <span class="brand-label" contenteditable="false">AESOP</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Part 2.1 -->
+        <article id="part2-1">
+            <div class="scroll-section">
+                <div class="scroll-left">
+                    <h2 class="chapter-title" contenteditable="false">Part 2.1 非遗在地叙事</h2>
+                    <div class="chapter-content" contenteditable="false">"在地认同感"
+"在地叙事"强调的不是提取一个孤立的非遗符号,而是将非遗还原到其原生的地理、人文与生活语境中。有效激发"在地认同感"。
+
+"有根的品牌人设"
+当品牌将自己置身在非遗赖以生存的特定文化场域中,天然地就新成立一种最独特的、最本真的故事源泉和美学体系。通过深入地挖掘本土文化,重构并传播当地的故事、技艺和美学,从而为品牌注入了不可复制的文化灵魂与在地魅力。</div>
+                </div>
+                <div class="scroll-right">
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">有温度、有出处、有态度的文化媒介</h3>
+                        <div class="annotation-content" contenteditable="false">《高山盛装》是一部聚焦苗族、水族传统盛装制作的纪录片,展现非遗技艺与生命的礼赞。影片记录了从采桑养蚕、纺织染布到刺绣缝制的全过程,不仅有非遗工艺的极致呈现,更有方言乡音的真实感。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/QvWYrFMX/05-Part21-08.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">DOCUMENTARY</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/yck7TJN4/05-Part21-03.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">DOCUMENTARY</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/SDcSDMPn/05-Part21-02.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">DOCUMENTARY</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">连续的视觉故事串联起中国文化地图</h3>
+                        <div class="annotation-content" contenteditable="false">霸王茶姬采用了将在地叙事融入产品设计和整合传播的策略。深入到浙江、四川、山西多地,寻找产品和特色非遗自建的概念结合点。以内容传播矩阵的心事,制作微型纪录片,跟拍手艺人和品牌设计师的共创过程,和非遗传承人深度对话,讲述背后的风土人情。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/wNccw5n6/05-Part21-CHAGEE-12.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">CHAGEE</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/Qj9GrQcD/05-Part21-CHAGEE-11.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">CHAGEE</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/b5YFpMmk/05-Part21-CHAGEE-10.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">CHAGEE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Part 2.2 -->
+        <article id="part2-2">
+            <div class="scroll-section">
+                <div class="scroll-left">
+                    <h2 class="chapter-title" contenteditable="false">Part 2.2 解构民俗民艺</h2>
+                    <div class="chapter-content" contenteditable="false">既懂传承,更懂未来
+将传统民俗民艺视为一个丰富的文化基因库,结合现代设计语言和美学体系进行拆解和转译。为品牌注入独特的文化智力和美学稀缺性。
+
+捕捉核心创艺
+基因重组:解构意味着打破传统民俗符号的固有形态、用途及组合方式。深入理解背后的文化寓意、制作工艺与情感逻辑,然后提取其核心基因(例如对称结构、手工痕迹),让其与现代潮流实现跨界融合。</div>
+                </div>
+                <div class="scroll-right">
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">手工艺的文化温度与创造力量</h3>
+                        <div class="annotation-content" contenteditable="false">《Wallpaper*中文版》邀请王楚钦和7组当代手工艺人跨界联合,演绎"运动员执拍之手"与"匠人创造之手"的对话。玻璃粉烧工艺呈现乒乓球击打后的圆形痕迹,象征赛场印记;牦牛绒编织球拍体现天然纤维的"生长"感………………打破了设计圈和体育圈的壁垒。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/HpfgTDmY/06-Part22-10.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">WALLPAPER</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/dJ1Btxdy/06-Part22-08.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">WALLPAPER</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/hRDtWsXb/06-Part22-01.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">WALLPAPER</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">以非遗为媒的文化转译</h3>
+                        <div class="annotation-content" contenteditable="false">CIGALONG摒弃了符号的直白挪用,将目光放在舞台上转瞬即逝的灵光。点翠工艺的翠色延续了明清头面的华彩,一枚胸针寓意了整出《游园惊梦 以写意的手法让珠宝设计勾勒出梨园的千年风雅。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/995R244n/06-Part22-CIGALONG-03.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">CIGALONG</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/R49sSPr8/06-Part22-CIGALONG-12.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">CIGALONG</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/TqW2wJmY/06-Part22-CIGALONG-02.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">CIGALONG</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Part 2.3 -->
+        <article id="part2-3">
+            <div class="scroll-section">
+                <div class="scroll-left">
+                    <h2 class="chapter-title" contenteditable="false">Part 2.3 聚焦女性传承人</h2>
+                    <div class="chapter-content" contenteditable="false">打破女性叙事边缘化
+女性不仅是非遗产品的消费者,更是重要的传承与创新力量。
+
+从"技艺"到"人文"的视角转换
+女性传承人以其独特的手工技艺在非遗历史中占据了重要的位置。但由于历史等原因她们未被充分看见。这将是品牌切入的一个新视角。</div>
+                </div>
+                <div class="scroll-right">
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">从"技艺"到"人文"的视角转换</h3>
+                        <div class="annotation-content" contenteditable="false">真织女陪你过七夕。自然堂的"非遗梭织邦典艺术联名礼盒"汇聚了喜马拉雅的好运,聚集作为家庭支柱的梭织邦典传承人,以彩虹邦典的美好祝福,祝愿人们的热爱不褪色,祝愿爱与被爱都能得到幸福。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/gMTJGpj9/07-Part23-CHANDO-09.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">CHANDO</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/Xqrj26Y/07-Part23-CHANDO-07.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">CHANDO</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/wZcJXD9z/07-Part23-CHANDO-05.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">CHANDO</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">坚实的社会责任叙事</h3>
+                        <div class="annotation-content" contenteditable="false">Keep以非遗为载体传递运动平等的理念。短片《咏春消失的女儿》一改非遗的宏大生硬叙事,聚焦于"习武10年的郭子瑜"的人物故事,展现出咏春源起于女性却面临女性习艺困难的境遇。完成了女性传承的价值重塑,实现非遗传播与女性议题的有机融合。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/whxvnyJK/07-Part23-Keep-12.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">KEEP</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/G4NSCHbT/07-Part23-Keep-11.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">KEEP</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/zWbNZWm1/07-Part23-Keep-10.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">KEEP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Part 2.4 -->
+        <article id="part2-4">
+            <div class="scroll-section">
+                <div class="scroll-left">
+                    <h2 class="chapter-title" contenteditable="false">Part 2.4 非遗IP体验化</h2>
+                    <div class="chapter-content" contenteditable="false">从看见到体验
+消费者渴望从"观看者"变为"参与者"甚至"共创者"。
+
+从文化消费到深度共鸣的营销革命
+非遗IP体验化,意味着将静态的、二维的文化IP(如一种工艺美学、一个文化符号),通过空间设计、科技互动、叙事引导和手工实践,转化为一个多维的、五感皆可触及的"文化能量场"。</div>
+                </div>
+                <div class="scroll-right">
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">非遗文旅携手热门IP</h3>
+                        <div class="annotation-content" contenteditable="false">惠山古镇推出"浪浪山"主题研学游,让孩子们化身"小妖怪"在古镇中探秘、体验非遗手作。将IP的世界观与景区的历史文化进行"共创"式融合。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/XkWyj9ch/08-Part24-IP-07.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">YAOGUAI</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/XP1h5dm/08-Part24-IP-02.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">YAOGUAI</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/LdqhmKFM/08-Part24-IP-01.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">YAOGUAI</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">非遗体验联动演唱会经济</h3>
+                        <div class="annotation-content" contenteditable="false">抖音发起的"邂逅非遗江南"活动依托"明星IP+非遗体验+地标"新形式。将张靓颖苏州演唱会联动非遗资源,尝非遗苏式糕点,打卡山塘街痛船阵和应援点,实现到店核销同环比上涨179%,线下流量超60万。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/QgJJv9Y/08-Part24-IP-11.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">DOUYIN</span>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/1fX4jJdf/08-Part24-IP-10.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">DOUYIN</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Transition: Part 2 to Part 3 -->
+        <section class="transition-section" id="transition-part3" data-next="part3">
+            <div class="transition-content">
+                <div class="transition-text">
+                    <h2 class="transition-title" contenteditable="false">Part 3<br>非遗营销<br>ACTION 策略框架</h2>
+                    <p class="transition-subtitle" contenteditable="false">构建吸引力
+创造核心价值
+建立持久连接</p>
+                </div>
+                <div class="transition-image-wrapper">
+                    <div class="image-container">
+                        <img src="https://i.ibb.co/G3Pv5Zrb/09-Part3-ACTION-01.webp" alt="Part 3" class="transition-image">
+                        <span class="brand-label" contenteditable="false">ACTION</span>
+                        <div class="image-controls">
+                            <button class="image-control-btn" onclick="changeImage(this)" title="更换图片">📷</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 3 -->
+        <article id="part3">
+            <div class="scroll-section">
+                <div class="scroll-left">
+                    <h2 class="chapter-title" contenteditable="false">Part 3 非遗营销ACTION 策略框架</h2>
+                    <div class="chapter-content" contenteditable="false">从单向的"品牌讲述"转向与消费者和文化持有者的"双向乃至多向共创"。我们梳理出了通用的"三步策略框架"为品牌提供一条清晰的行动路径:用现代语言巧妙地"翻译"文化,吸引关注;其次,设计令人难忘的"共创"体验,让消费者亲手创造价值;最后,通过可持续的"共生"模式,将用户转化为品牌文化共同体的一份子。</div>
+                </div>
+                <div class="scroll-right">
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">非遗在地叙事</h3>
+                        <div class="annotation-content" contenteditable="false">场景化 | 故事化 | 共生化</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/JPJS3Hd/09-Part3-ACTION-02.webp" alt="策略" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">ACTION</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">解构民俗民艺</h3>
+                        <div class="annotation-content" contenteditable="false">符号转译 | 材质再造 | 场景重构</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/NgFSmfvj/09-Part3-ACTION-06.webp" alt="策略" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">ACTION</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">聚焦女性传承人</h3>
+                        <div class="annotation-content" contenteditable="false">故事共创 | 产品共生 | 价值共享</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/jvBKKsy0/09-Part3-ACTION-07.webp" alt="策略" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">ACTION</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">非遗IP体验化</h3>
+                        <div class="annotation-content" contenteditable="false">空间沉浸 | 互动共创 | 数字延展</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/xS7c88J0/09-Part3-ACTION-08.webp" alt="策略" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">ACTION</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Part 3.1-3.4 详细策略 -->
+        <article id="part3-1">
+            <div class="scroll-section">
+                <div class="scroll-left">
+                    <h2 class="chapter-title" contenteditable="false">Part 3.1 行动策略解读-非遗在地叙事</h2>
+                </div>
+                <div class="scroll-right">
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">01. 场景化：将零售场转向文化体验目的地</h3>
+                        <div class="annotation-content" contenteditable="false">旅游零售快闪/限时体验店:在非遗所在地(如苗寨、白族村落)或城市艺术空间,打造融合当地建筑、材质、光影与非遗技艺的沉浸式空间。线上虚拟新场景:利用AR/VR技术,在App或社交平台上创建数字孪生场景,让用户云端"漫步"非遗发源地。案例解析：维达来到非遗扎染的传承地云南大理周城，在古镇里举办了一场扎染纸巾作品展，凭借扎染本身的多样之美，打造出"全球唯一"的限定款纸巾婚纱。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/JPJS3Hd/09-Part3-ACTION-02.webp" alt="策略" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">VINDA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">02. 故事化：融入产品设计与整合传播</h3>
+                        <div class="annotation-content" contenteditable="false">产品即故事载体：从当地特有的生活习俗、地貌、传说等汲取设计灵感，使用地方风物作为产品原材料。内容传播矩阵：通过微型纪录片、系列短片等"长内容"，讲述手艺人和品牌设计师的共创过程。案例解析：SK-II巧妙地将产品与传统陶瓷修复技艺相联系，产品采用奢华陶瓷釉面，金色纹理宛如经过修缮的瓷器。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/39NFk4Sd/10-Part31-SKII-08.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">SK-II</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">03. 共生化：与当地社区建立长期伙伴关系</h3>
+                        <div class="annotation-content" contenteditable="false">携手工匠加入共创：邀请非遗传承人作为品牌的"特邀创意顾问"。公益反哺：建立"品牌非遗基金"，用于支持当地传承人培养、工坊建设等。案例解析：薇诺娜发起的特护非遗行动，致力于云南非遗的保护和发展。七夕之际，这些手作还变成了限定彝绣周边。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/ZRzYnzJc/10-Part31-07.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">WINONA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article id="part3-2">
+            <div class="scroll-section">
+                <div class="scroll-left">
+                    <h2 class="chapter-title" contenteditable="false">Part 3.2 行动策略解读-解构民俗民艺</h2>
+                </div>
+                <div class="scroll-right">
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">01. 符号转译：对传统图案/色彩/造型进行现代化提炼</h3>
+                        <div class="annotation-content" contenteditable="false">抽象化处理、异化组合、寓意新解。案例解析：POP MART将潮玩打造为非遗新载体，最新限定品在"剪纸艺术"里找到灵感，以现代设计转译传统纹样。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/ynL5Djcm/11-Part32-POPMART-06.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">POP MART</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">02. 材质再造：传统工艺的现代化呈现</h3>
+                        <div class="annotation-content" contenteditable="false">工艺跨界、材料试验。案例解析：纪录片《纸》展现了宣纸的古法制作技艺，呈现了这一非遗技艺的文化厚度与情感温度。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/d0JYbppt/11-Part32-08.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">PAPER</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">03. 场景重构：将民俗植入现代生活语境</h3>
+                        <div class="annotation-content" contenteditable="false">产品功能重构、传播语境重构。案例解析：Apple新年短片《过五关》参考了传统皮影戏和经典戏剧的艺术形式。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/gMhMq1DW/11-Part32-Apple-07.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">APPLE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article id="part3-3">
+            <div class="scroll-section">
+                <div class="scroll-left">
+                    <h2 class="chapter-title" contenteditable="false">Part 3.3 行动策略解读-聚焦女性传承人</h2>
+                </div>
+                <div class="scroll-right">
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">01. 故事共创：从幕后到台前的联合叙事者</h3>
+                        <div class="annotation-content" contenteditable="false">品牌大使/创意合伙人、"有温度"的长叙事。案例解析：服装品牌和香云纱的跨界合作，展现了古代中国女性的自信与力量。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/rG8vkzxB/12-Part33-06.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">FASHION</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">02. 产品共生：女性传承人的个人印记</h3>
+                        <div class="annotation-content" contenteditable="false">技艺注入与改良、个人故事产品化。案例解析：THE SEA LIFE 将贵州非遗"蜡染"与夏威夷的海洋风格结合。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/rfvDNFP3/12-Part33-THESEALIFE-08.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">THE SEA LIFE</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">03. 价值共享：以商业向善反哺非遗守艺人</h3>
+                        <div class="annotation-content" contenteditable="false">培育长期发展能力、设立专项基金。案例解析：橘朵在三八妇女节之际，以"女"字为灵感，关注到女性力量。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/JFmS3zGk/12-Part33-07.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">JUDYDOLL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article id="part3-4">
+            <div class="scroll-section">
+                <div class="scroll-left">
+                    <h2 class="chapter-title" contenteditable="false">Part 3.4 行动策略解读-非遗IP体验化</h2>
+                </div>
+                <div class="scroll-right">
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">01. 空间沉浸：是零售也是叙事</h3>
+                        <div class="annotation-content" contenteditable="false">设立非遗工坊店、主题旗舰店/快闪空间。案例解析：lululemon 邀请上海创意工作室共同创作了一组木雕艺术装置。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/Yvvkbxp/13-Part34-IP-lululemon-06.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">LULULEMON</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">02. 互动共创：娱乐化购物旅程</h3>
+                        <div class="annotation-content" contenteditable="false">定制化手作、叙事性娱乐体验。案例解析：玩转非遗工坊，非遗体验官招募启动！做一日非遗守艺人。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/pjc7Ywk4/13-Part34-IP-08.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">HERITAGE</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="annotation-card">
+                        <h3 class="annotation-title" contenteditable="false">03. 数字延展：元宇宙中的非遗体验</h3>
+                        <div class="annotation-content" contenteditable="false">AR虚拟试穿/互动、数字藏品与元宇宙。案例解析：虚拟人"翎Ling"身着融合了京绣、盘金绣等非遗工艺的虚拟服饰。</div>
+                        <div class="annotation-images">
+                            <div class="image-container">
+                                <img src="https://i.ibb.co/mr9JvN4J/13-Part34-IP-07.webp" alt="案例" class="chapter-image">
+                                <span class="brand-label" contenteditable="false">METAVERSE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Transition: Part 3 to Part 4 -->
+        <section class="transition-section" id="transition-part4" data-next="part4">
+            <div class="transition-content">
+                <div class="transition-text">
+                    <h2 class="transition-title" contenteditable="false">Part 4<br>要点总结</h2>
+                    <p class="transition-subtitle" contenteditable="false">四大关键趋势
+助力品牌构建
+非遗营销壁垒</p>
+                </div>
+                <div class="transition-image-wrapper">
+                    <div class="image-container" style="height: 100%;">
+                        <div style="height: 100%; display: flex; align-items: center; justify-content: center; background: var(--secondary-bg); font-size: 32px; font-weight: 300; text-align: center; padding: 60px;">
+                            非遗营销<br>价值共生
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 4 总结 -->
+        <article id="part4" class="chapter-simple">
+            <div class="chapter-text">
+                <h2 class="chapter-title" contenteditable="false">Part 4 要点总结</h2>
+                <div class="chapter-content" contenteditable="false">非遗在地叙事：以场景深耕构建文化场域,通过故事融合与社区共生,将地域特色转化为品牌的在地魅力与信任资产。
+
+解构民俗民艺：以符号转译实现美学革新,通过材质再造与场景重构,将传统基因转化为引领潮流的时尚表达。
+
+聚焦女性传承人：以故事共创塑造人格化IP,通过产品共生与价值共享,将个体魅力转化为品牌的情感温度与社会责任。
+
+非遗IP体验化：以空间沉浸打造记忆场域,通过互动共创与数字延展,将静态文化转化为可感知、可参与的品牌体验。</div>
+            </div>
+            <div class="chapter-images">
+                <div class="image-container chapter-image-single" style="height: 600px; display: flex; align-items: center; justify-content: center; background: var(--secondary-bg);">
+                    <p style="font-size: 24px; font-weight: 300; text-align: center; padding: 60px;">POP 前瞻趋势<br>致力于市场调研和消费者行为分析<br>结合当前的流行趋势<br>提供未来1~2年的时尚预测</p>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <h2 class="conclusion-title" contenteditable="false">POP 前瞻趋势 还能为您做些什么?</h2>
+        <div class="conclusion-content" contenteditable="false">
+            <p style="margin-bottom: 40px;">前瞻团队:隶属于POP趋势下前瞻趋势研究团队,致力于市场调研和消费者行为分析,结合当前的流行趋势,提供未来1~2年的时尚预测。并且从环境、市场、消费者、色彩、企划、主题、设计、等多个维度出发,提供全面而精准的时尚趋势资讯,以数据为基础,并确保资讯具有高度的实际应用性。</p>
+            <p><strong>行业洞察内训</strong> | <strong>色彩企划</strong> | <strong>商品企划</strong></p>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">×</button>
+        <img src="" alt="" class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <script>
+        let currentMode = 'preview';
+
+        // Mode Toggle
+        function setMode(mode) {
+            currentMode = mode;
+            const body = document.body;
+            const buttons = document.querySelectorAll('.mode-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (mode === 'edit') {
+                body.classList.add('edit-mode');
+                body.classList.remove('preview-mode');
+                enableEditing();
+            } else {
+                body.classList.remove('edit-mode');
+                body.classList.add('preview-mode');
+                disableEditing();
+            }
+        }
+
+        function enableEditing() {
+            document.querySelectorAll('[contenteditable="false"]').forEach(el => {
+                el.setAttribute('contenteditable', 'true');
+            });
+        }
+
+        function disableEditing() {
+            document.querySelectorAll('[contenteditable="true"]').forEach(el => {
+                el.setAttribute('contenteditable', 'false');
+            });
+        }
+
+        // Smooth Scroll
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Image Change
+        function changeImage(btn) {
+            const newUrl = prompt('请输入新的图片URL:');
+            if (newUrl) {
+                const container = btn.closest('.image-container');
+                const img = container.querySelector('.chapter-image, .toc-image, .transition-image');
+                if (img) img.src = newUrl;
+            }
+        }
+
+        // Image Scale
+        function scaleImage(btn, factor) {
+            const container = btn.closest('.image-container');
+            const img = container.querySelector('.chapter-image');
+            if (img) {
+                const currentScale = img.style.transform.match(/scale\(([\d.]+)\)/);
+                const scale = currentScale ? parseFloat(currentScale[1]) * factor : factor;
+                img.style.transform = `scale(${scale})`;
+            }
+        }
+
+        // Image Lightbox
+        document.addEventListener('click', function(e) {
+            if (currentMode === 'preview' && e.target.classList.contains('chapter-image')) {
+                openLightbox(e.target.src);
+            }
+        });
+
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // Transition Section Scroll Effect
+        function handleTransitionScroll() {
+            const transitionSections = document.querySelectorAll('.transition-section');
+            
+            transitionSections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                const sectionHeight = section.offsetHeight;
+                
+                // 计算滚动进度：section顶部距离视口顶部的距离
+                const scrollProgress = -rect.top / (sectionHeight - windowHeight);
+                
+                // 只在滚动进度超过60%时才开始分离动画
+                // 这样用户有足够时间看清楚内容
+                if (scrollProgress > 0.6 && rect.bottom > 0) {
+                    section.classList.add('separating');
+                } else {
+                    section.classList.remove('separating');
+                }
+            });
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set initial mode
+            document.body.classList.add('preview-mode');
+
+            // Observe elements for animation
+            observer.observe(document.getElementById('header'));
+            document.querySelectorAll('article').forEach(article => observer.observe(article));
+            document.querySelectorAll('.toc-section').forEach((section, index) => {
+                section.style.transitionDelay = `${index * 0.1}s`;
+                observer.observe(section);
+            });
+
+            // Scroll event for transition sections
+            window.addEventListener('scroll', handleTransitionScroll);
+            handleTransitionScroll(); // Initial check
+
+            // Close lightbox on escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeLightbox();
+            });
+        });
+    </script>
+</body>
+</html>
